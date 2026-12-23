@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="2.0.0">
+<meta name="version" content="2.0.1">
 <title>发展汉语 · 中级听力 II · 听力训练</title>
 <style>
 :root{
@@ -63,6 +63,18 @@ a{color:inherit;text-decoration:none}
 .lessonbtn.active{background:#fff;border-color:var(--line2);color:var(--ink);
   box-shadow:0 2px 10px rgba(22,32,47,.05)}
 .lessonbtn.active .u{background:var(--accent);color:#fff}
+/* 课程点击展开各部分直达 */
+.lgroup{margin-bottom:2px}
+.lessonbtn .lt{flex:1 1 auto;min-width:0}
+.lessonbtn .caret{font-size:calc(10px*var(--fs));color:var(--muted);flex:0 0 auto;
+  transition:transform .18s,color .18s}
+.lgroup.open .lessonbtn .caret{transform:rotate(90deg);color:var(--accent)}
+.lsub{list-style:none;margin:2px 0 8px;padding:1px 0 1px 34px}
+.lsub[hidden]{display:none}
+.lsub a{display:block;padding:5px 10px;margin:1px 0;border-radius:8px;
+  font-size:calc(12.5px*var(--fs));color:var(--muted);transition:.16s}
+.lsub a:hover{background:#fff;color:var(--accent2)}
+.lsub a.on{background:var(--accent-soft);color:var(--accent2);font-weight:600}
 .navlist{list-style:none;margin:6px 0 0;padding:0;position:relative}
 .navlist::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line)}
 .navlist a{display:block;padding:6px 8px 6px 24px;font-size:calc(13.5px*var(--fs));color:var(--ink2);border-radius:8px;position:relative}
@@ -85,10 +97,10 @@ body.nav-off .topbar{padding-left:72px}
 .crumb{font-size:calc(13.5px*var(--fs));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
 .crumb b{color:var(--ink2);font-weight:600}
 .spacer{flex:1}
-/* 右上角悬浮语音选择框：常显、可下拉选音色 */
-.voicebox{position:fixed;right:24px;top:11px;z-index:65;display:flex;align-items:center;gap:7px;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border:1px solid var(--line2);
-  border-radius:999px;padding:4px 8px;box-shadow:0 6px 22px rgba(22,32,47,.11)}
+/* 顶栏内嵌语音选择框：不悬浮，可下拉选音色、调字号 */
+.voicebox{position:static;flex:0 0 auto;display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.9);border:1px solid var(--line2);
+  border-radius:999px;padding:4px 8px}
 .voicebox.warn{border-color:#e8c48a}
 .vsel{display:inline-flex;align-items:center;gap:4px;font-size:calc(11.5px*var(--fs));color:var(--muted);font-weight:600}
 .vsel select{font-family:inherit;font-size:calc(12px*var(--fs));color:var(--ink2);max-width:150px;
@@ -147,14 +159,13 @@ body.has-player .fab{bottom:92px}
   .menubtn{left:12px;top:9px}
   body.nav-off .menubtn{left:12px}
   .voicebox{position:static;box-shadow:none;padding:2px 4px;flex-wrap:wrap;gap:5px;max-width:100%}
-  .vsel select{max-width:120px}
+  .vsel select{max-width:118px}
   .wrap{padding:20px 16px 30px}
   .crumb{font-size:calc(12.5px*var(--fs))}
 }
 
 /* ---------- 课首 ---------- */
 /* ---------- 目录首页 ---------- */
-body.onhome #lessonnavbox{display:none}
 body.onhome .fab{display:none}
 .homebtn{
   width:100%;display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:9px 12px;
@@ -396,17 +407,19 @@ body.onhome .fab{display:none}
 .blank.cand:hover{color:#3a465e}
 /* ===== AI 解析 ===== */
 .aibtn{display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:calc(12.5px*var(--fs));
-  color:#0b7a5a;background:#e8f7f1;border:1px solid #c6e8da;border-radius:7px;
+  white-space:nowrap;color:#0b7a5a;background:#e8f7f1;border:1px solid #c6e8da;border-radius:7px;
   padding:1px 9px;margin-left:8px;cursor:pointer;font-weight:600;line-height:1.7;transition:.15s;vertical-align:middle}
 .aibtn:hover{background:#d6f1e7;border-color:#a9dcc8;color:#086249}
 .aibtn.open{background:#0b7a5a;border-color:#0b7a5a;color:#fff}
 .aibtn svg{width:12px;height:12px;fill:currentColor;flex:0 0 auto}
-/* 小题级解析：紧贴每道小题下方，默认收起 */
-.aislot{margin-top:5px;line-height:1.4}
-.aibtn.ai-one{margin-left:0;font-size:calc(11.5px*var(--fs));padding:0 8px;line-height:1.55}
-.aislot .aipanel{margin-top:6px}
-.aipanel{margin-top:11px;border:1px solid #d8ece4;border-radius:10px;background:#f7fcfa;overflow:hidden}
+/* 小题级解析：按钮紧跟小题/答案同一行，面板自适应父容器全宽、默认收起 */
+.aislot{display:inline;vertical-align:middle;line-height:1.4}
+.aibtn.ai-one{margin-left:0;font-size:calc(11.5px*var(--fs));padding:0 7px;line-height:1.55}
+.aipanel{display:block;margin-top:6px;width:100%;max-width:100%;
+  border:1px solid #d8ece4;border-radius:10px;background:#f7fcfa;overflow:hidden}
 .aipanel[hidden]{display:none}
+.ansline .aipanel,.mitem .aipanel{flex:1 0 100%;width:100%}
+.match>.aipanel{grid-column:1/-1;width:100%}
 .aihd{display:flex;align-items:center;gap:7px;padding:7px 12px;background:#eaf7f2;border-bottom:1px solid #d8ece4;
   font-size:calc(12.5px*var(--fs));font-weight:700;color:#0b6b50;letter-spacing:.01em}
 .aihd .dot{width:6px;height:6px;border-radius:50%;background:#12a06f;flex:0 0 auto}
@@ -466,6 +479,13 @@ body.onhome .fab{display:none}
 .groups{display:grid;gap:12px;margin-top:12px}
 .grp{border:1px solid #eef2f9;border-radius:11px;padding:12px 14px;background:#fbfcfe}
 .grp .gno{font-size:calc(12px*var(--fs));font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:6px}
+.grp-read{display:inline-flex;align-items:center;gap:3px;font-family:inherit;font-size:calc(11.5px*var(--fs));
+  font-weight:600;letter-spacing:0;white-space:nowrap;color:var(--accent2);background:var(--accent-soft);
+  border:1px solid #c9d6f5;border-radius:7px;padding:0 8px;margin-left:6px;line-height:1.6;
+  cursor:pointer;vertical-align:middle;transition:.15s}
+.grp-read:hover{background:#dfe7ff;border-color:#a9bff0}
+.grp-read.playing{background:var(--accent);border-color:var(--accent);color:#fff}
+.grp .gno .aibtn.ai-one{margin-left:7px}
 .grp ol{margin:0;padding-left:20px}
 .grp li{font-family:var(--serif);font-size:calc(15px*var(--fs));line-height:1.9;color:var(--ink2);margin:2px 0}
 .grp .src{margin-top:7px;font-size:calc(12.5px*var(--fs));color:var(--muted);line-height:1.7;border-left:2px solid #e2e8f3;padding-left:9px;font-family:var(--sans)}
@@ -473,7 +493,7 @@ body.onhome .fab{display:none}
 /* 连线 */
 .match{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 .mcol{display:grid;gap:7px}
-.mitem{display:flex;align-items:center;gap:8px;font-size:calc(14.5px*var(--fs));line-height:1.7;background:#fbfcfe;
+.mitem{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:calc(14.5px*var(--fs));line-height:1.7;background:#fbfcfe;
   border:1px solid #eef2f9;border-radius:9px;padding:7px 11px}
 .mitem .t{flex:1}
 .mitem .blank{min-width:4.5em}
@@ -573,10 +593,6 @@ body.onhome .fab{display:none}
     </button>
     <div class="sidehead">课文 · Lessons</div>
     <div id="lessonlist"></div>
-    <div id="lessonnavbox">
-      <div class="sidehead">本课目录</div>
-      <ul class="navlist" id="lessonnav"></ul>
-    </div>
     <div class="sidefoot">
       <kbd>空格</kbd> 播放/暂停 · <kbd>←</kbd><kbd>→</kbd> 上/下段<br>
       点击任意中文/英文可朗读；点击空白显示答案。
@@ -588,6 +604,12 @@ body.onhome .fab{display:none}
     <div class="topbar">
       <div class="crumb" id="crumb"></div>
       <div class="spacer"></div>
+      <div class="voicebox" id="voicebox" title="选择朗读音色">
+        <label class="vsel">中文<select id="vzh" aria-label="中文朗读音色"></select></label>
+        <label class="vsel">英文<select id="ven" aria-label="英文朗读音色"></select></label>
+        <button class="iconbtn" id="fsdown" aria-label="缩小字号" title="缩小全站字号">A−</button>
+        <button class="iconbtn" id="fsup" aria-label="放大字号" title="放大全站字号">A+</button>
+      </div>
     </div>
     <div class="wrap" id="wrap"></div>
   </main>
@@ -596,13 +618,6 @@ body.onhome .fab{display:none}
 <div class="fab">
   <button class="switch" id="sw-all" aria-pressed="false" title="一键展开/收起全部答案">
     <span class="dot"></span>显示全部答案</button>
-</div>
-
-<div class="voicebox" id="voicebox" title="选择朗读音色">
-  <label class="vsel">中文<select id="vzh" aria-label="中文朗读音色"></select></label>
-  <label class="vsel">英文<select id="ven" aria-label="英文朗读音色"></select></label>
-  <button class="iconbtn" id="fsdown" aria-label="缩小字号" title="缩小全站字号">A−</button>
-  <button class="iconbtn" id="fsup" aria-label="放大字号" title="放大全站字号">A+</button>
 </div>
 
 <div class="player" id="player">
@@ -643,12 +658,20 @@ const state = {
   ven: localStorage.getItem('dcl_ven') || ''
 };
 const SECS = [['warm','畅所欲言'],['vocab','学习词语'],['text','课文'],['comp','理解练习'],['ex','练习']];
+let expandedLesson = DATA[0].no; // 侧栏当前展开的课程
 
 /* ---------------- 语音 ---------------- */
 const SPEAK_OK = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
 const V = { zh:null, en:null, ready:false };
+const RV = { zhF:null, zhM:null, enF:null, enM:null }; // 角色朗读专用音色
 const ZH_NAMES = ['xiaoxiao','晓晓','xiaoxiao natural','yunyang','云扬','yunxi','云希','xiaoyi','yunjian','云健'];
 const EN_NAMES = ['emma','emma natural','sonia','aria','jenny','guy','ryan'];
+const ROLE_NAMES = {
+  zhF: ['xiaoxiao','晓晓','xiaoxiao natural'],
+  zhM: ['yunjian','云健'],
+  enF: ['emma','emma natural'],
+  enM: ['andrew']
+};
 
 function vScore(v){
   const n=(v.name||'').toLowerCase(), l=(v.lang||'').toLowerCase().replace('_','-');
@@ -696,6 +719,11 @@ function initVoices(){
   const defEn = pick(en, EN_NAMES) || best(en);
   V.zh = zh.find(v=>v.name===state.vzh) || defZh;
   V.en = en.find(v=>v.name===state.ven) || defEn;
+  // 角色音色独立于默认音色：中文女 xiaoxiao / 中文男 yunjian / 英文女 Emma / 英文男 Andrew
+  RV.zhF = pick(zh, ROLE_NAMES.zhF) || V.zh;
+  RV.zhM = pick(zh, ROLE_NAMES.zhM) || V.zh;
+  RV.enF = pick(en, ROLE_NAMES.enF) || V.en;
+  RV.enM = pick(en, ROLE_NAMES.enM) || V.en;
   V.ready = true;
   fillVoiceSelect($('#vzh'), zh, V.zh ? V.zh.name : '', defZh);
   fillVoiceSelect($('#ven'), en, V.en ? V.en.name : '', defEn);
@@ -707,7 +735,9 @@ function paintVoice(){
   if(!SPEAK_OK){ box.classList.add('warn'); box.title = '浏览器不支持朗读'; return; }
   if(!V.zh && !V.en){ box.classList.add('warn'); box.title = '未检测到语音'; return; }
   box.classList.remove('warn');
-  box.title = '中文 ' + shortName(V.zh) + ' · 英文 ' + shortName(V.en);
+  box.title = '默认：中文 ' + shortName(V.zh) + ' · 英文 ' + shortName(V.en) +
+    '\n角色朗读：中文 ' + shortName(RV.zhF) + ' / ' + shortName(RV.zhM) +
+    ' · 英文 ' + shortName(RV.enF) + ' / ' + shortName(RV.enM);
 }
 function bindVoiceSelect(sel, lang){
   sel.addEventListener('change', ()=>{
@@ -729,26 +759,141 @@ let single = null;
 function stopRead(){
   if(SPEAK_OK) speechSynthesis.cancel();
   if(single){ single.classList.remove('reading'); single = null; }
-  stopSeq(true);
+  stopSeq(true); stopGroup();
+}
+
+/* ---------------- 句式练习：▶ 连读本组 ---------------- */
+const gseq = { active:false, token:0, key:'' };
+function stopGroup(){
+  gseq.active = false; gseq.token++; gseq.key = '';
+  document.querySelectorAll('.grp-read.playing').forEach(b=>{
+    b.classList.remove('playing'); b.textContent = '▶ 连读';
+  });
+}
+function readGroup(btn){
+  const key = btn ? String(btn.dataset.gread || '') : '';
+  if(gseq.active && gseq.key === key){ stopGroup(); if(SPEAK_OK) speechSynthesis.cancel(); return; }
+  stopWarm(); stopTitle(); stopRead(); stopGroup();
+  const [ei, gi] = key.split(':').map(Number);
+  const ex = (curLesson().exercises || [])[ei];
+  const g = ex && ex.groups && ex.groups[gi];
+  if(!g || !g.sentences || !g.sentences.length || !SPEAK_OK) return;
+  gseq.active = true; gseq.key = key;
+  const my = ++gseq.token;
+  btn.classList.add('playing'); btn.textContent = '■ 停止';
+  const step = k => {
+    if(!gseq.active || my !== gseq.token) return;
+    if(k >= g.sentences.length){ stopGroup(); return; }
+    const t0 = Date.now();
+    speak(cleanText(g.sentences[k]), 'zh', ()=>{
+      if(!gseq.active || my !== gseq.token) return;
+      if(Date.now() - t0 < 200){ stopGroup(); return; }
+      setTimeout(()=>{ if(gseq.active && my === gseq.token) step(k+1); }, 300);
+    });
+  };
+  step(0);
 }
 function cleanText(t){
   return String(t||'').replace(/^§/,'').replace(/[（(]\s*(?:　|\s)*[）)]/g,' ').replace(/\s+/g,' ').trim();
 }
-function speak(text, lang, done){
+function speak(text, lang, done, opts){
   if(!SPEAK_OK){ if(done) done(); return; }
   const fire = () => {
     const u = new SpeechSynthesisUtterance(text || '');
-    const v = voiceFor(lang);
+    const v = (opts && opts.voice) || voiceFor(lang);
     if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = lang==='en' ? 'en-US' : 'zh-CN'; }
-    u.rate = state.rate; u.pitch = 1;
+    u.rate = state.rate; u.pitch = (opts && opts.pitch) || 1;
     u.onend = u.onerror = () => { if(done) done(); };
     try { speechSynthesis.speak(u); } catch(e){ if(done) done(); }
   };
   if(speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); setTimeout(fire,60); }
   else fire();
 }
+
+/* ---------------- 对话角色分音色朗读 ---------------- */
+// 角色标签：行首（可带 §/①②③ 段号）的「男：」「女：」「A：」「B（小刘）：」「学生 1：」「女 A：」等
+const SECT_PREFIX = /^[§①②③④⑤⑥⑦⑧⑨⑩]\s*/;
+const NARR_TAG = /^[（(]\s*(?:旁白|画外音|解说)\s*[）)]\s*/;
+const ROLE_LINE = /^([A-Za-z\u4e00-\u9fa5\d\s（）()]{1,10}?)\s*[：:]\s*/;
+const NOT_ROLE = /(?:说|问|答|喊|叫|道|写|想|读|念|唱|介绍|解释|补充|强调|指出|回答|宣布|提醒|说明|告诉|表示|认为|写道)$/;
+const ROLE_PITCH = [1, 1.09, 0.92, 1.15, 0.88, 1.05];
+
+// 解析一行课文：返回角色标签和去掉标签后的朗读正文
+function roleKey(label){
+  return String(label).replace(/[（(][^）)]*[）)]/g,'').replace(/\s+/g,'').trim() || String(label).trim();
+}
+function roleOfLine(line){
+  const s = String(line || '').replace(SECT_PREFIX, '');
+  const narr = s.match(NARR_TAG);
+  if(narr) return { label:null, body:s.slice(narr[0].length) };
+  const m = s.match(ROLE_LINE);
+  if(!m) return { label:null, body:s };
+  const label = m[1].trim();
+  if(!label || NOT_ROLE.test(label) || /^[（(]/.test(label)) return { label:null, body:s };
+  return { label:roleKey(label), body:s.slice(m[0].length) };
+}
+// 明确性别的角色；其余（A/B/C、学生 1、老师、人名等）按随机分配
+function genderOf(label){
+  const l = roleKey(label);
+  if(/^(?:男|男生|男士|爸爸|爷爷|叔叔|老马|老张|朱先生|先生|男生\s*\d*|男\s*[A-Za-z])$/.test(l)) return 'm';
+  if(/^(?:女|女生|女士|妈妈|阿姨|姑娘|李霞|张艳|琳琳|小雪|刘女士|女生\s*\d*|女\s*[A-Za-z])$/.test(l)) return 'f';
+  return null;
+}
+// 按正文的中文/英文比例决定用中文还是英文角色音色
+function textLang(t){
+  const zh = (String(t).match(/[\u3400-\u9fff]/g) || []).length;
+  const en = (String(t).match(/[A-Za-z]/g) || []).length;
+  return (en >= 3 && en > zh * 1.5) ? 'en' : 'zh';
+}
+
+let roleMapLesson = null, roleMap = new Map(), roleSeedVal = 0;
+function getRoleMap(L){
+  if(roleMapLesson === L.no && roleMap) return roleMap;
+  roleMapLesson = L.no; roleMap = new Map();
+  const labels = [];
+  (L.text || []).forEach(t=>{
+    const r = roleOfLine(t);
+    if(r.label && !labels.includes(r.label)) labels.push(r.label);
+  });
+  // 按课号 + 打开次数生成随机起点，同一课内各角色音色/音调保持一致
+  let seed = ((L.no + 1) * 2654435761 + (++roleSeedVal) * 1013904223) >>> 0;
+  const rnd = ()=>{ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const start = Math.floor(rnd() * 2);
+  let neutralIdx = 0;
+  const gIdx = { m:0, f:0 };
+  labels.forEach(lb=>{
+    const g = genderOf(lb);
+    if(g){
+      const k = gIdx[g]++;
+      roleMap.set(lb, { gender:g, voiceIdx:g==='f'?0:1, pitch:ROLE_PITCH[k % ROLE_PITCH.length] });
+    } else {
+      const k = neutralIdx++;
+      roleMap.set(lb, { gender:null, voiceIdx:(start + k) % 2, pitch:ROLE_PITCH[k % ROLE_PITCH.length] });
+    }
+  });
+  return roleMap;
+}
+function speakRole(line, lang, done, L){
+  const r = roleOfLine(line);
+  const body = cleanText(r.body);
+  if(!body){ if(done) done(); return; }
+  if(!r.label){ speak(body, lang, done); return; }
+  const bl = textLang(body);
+  const pool = bl === 'en' ? [RV.enF || V.en || V.zh, RV.enM || V.en || V.zh]
+                          : [RV.zhF || V.zh || V.en, RV.zhM || V.zh || V.en];
+  const info = getRoleMap(L || curLesson()).get(r.label);
+  const opts = info ? { voice:pool[info.voiceIdx], pitch:info.pitch }
+                    : { voice:pool[0] };
+  speak(body, bl, done, opts);
+}
 function readNode(node){
-  const txt = cleanText(node.dataset.rdText || node.textContent);
+  let raw = node.dataset.rdText;
+  if(!raw){
+    const c = node.cloneNode(true);
+    c.querySelectorAll('.aislot,.aibtn,.aipanel,.grp-read').forEach(x=>x.remove());
+    raw = c.textContent;
+  }
+  const txt = cleanText(raw);
   if(!txt) return;
   if(node.classList.contains('reading')){ stopWarm(); stopRead(); return; }
   stopWarm();
@@ -766,7 +911,7 @@ function paintWarmBtn(){
   const l = b.querySelector('.lbl'); if(l) l.textContent = wseq.active ? '停止' : '连读';
 }
 function stopWarm(){
-  wseq.active = false; wseq.token++;
+  wseq.active = false; wseq.token++; stopGroup();
   document.querySelectorAll('#warm .reading').forEach(n=>n.classList.remove('reading'));
   paintWarmBtn();
 }
@@ -804,7 +949,7 @@ function paraNodes(){ return Array.from(document.querySelectorAll('.para')); }
 function buildJobs(){
   const L = curLesson();
   const nodes = paraNodes();
-  return L.text.map((t,i)=>({ text:t.replace(/^§/,''), node:nodes[i]||null }));
+  return L.text.map((t,i)=>({ text:String(t).replace(SECT_PREFIX,''), node:nodes[i]||null }));
 }
 function stopSeq(silent){
   seq.active=false; seq.paused=false; seq.token++;
@@ -858,7 +1003,7 @@ function setPMain(playing){
 function playFrom(i){
   const jobs = buildJobs();
   if(!jobs.length) return;
-  stopWarm();
+  stopWarm(); stopGroup();
   seq.jobs = jobs; seq.active=true; seq.paused=false; seq.token++; seq.fails=0;
   $('#player').classList.add('show'); $('#player').classList.add('playing');
   document.body.classList.add('has-player');
@@ -872,7 +1017,7 @@ function runJob(i){
   const my = ++seq.token;
   const job = seq.jobs[i];
   const t0 = Date.now();
-  speak(job.text, 'zh', () => {
+  speakRole(job.text, 'zh', () => {
     if(my !== seq.token || !seq.active || seq.paused) return;
     if(Date.now() - t0 < 200){ seq.fails = (seq.fails||0) + 1; } else { seq.fails = 0; }
     if(seq.fails >= 3){ stopSeq(true); $('#p-sub').textContent='未检测到可用中文语音'; return; }
@@ -927,10 +1072,10 @@ function playTitle(btn){
   const step = k => {
     if(!tseq.active || my !== tseq.token) return;
     if(k >= list.length){ stopTitle(); return; }
-    speak(list[k], 'zh', ()=>{
+    speakRole(list[k], 'zh', ()=>{
       if(!tseq.active || my !== tseq.token) return;
       setTimeout(()=>{ if(tseq.active && my === tseq.token) step(k+1); }, 320);
-    });
+    }, L);
   };
   step(0);
 }
@@ -953,17 +1098,40 @@ function toast(msg){
 
 /* ---------------- 渲染 ---------------- */
 function renderSide(){
-  $('#lessonlist').innerHTML = DATA.map(L=>`
-    <button class="lessonbtn ${(!state.home && L.no===state.no)?'active':''}" data-no="${L.no}">
-      <span class="u">${String(L.no).padStart(2,'0')}</span><span>${esc(L.title)}</span>
-    </button>`).join('');
+  $('#lessonlist').innerHTML = DATA.map(L=>{
+    const on = !state.home && L.no===state.no;
+    const open = expandedLesson === L.no;
+    return `<div class="lgroup${on?' active':''}${open?' open':''}" data-no="${L.no}">
+      <button class="lessonbtn${on?' active':''}" data-no="${L.no}" aria-expanded="${open}" title="展开/收起本课各部分">
+        <span class="u">${String(L.no).padStart(2,'0')}</span><span class="lt">${esc(L.title)}</span><span class="caret">▸</span>
+      </button>
+      <ul class="lsub"${open?'':' hidden'}>
+        ${SECS.map(([id,label])=>`<li><a href="#${id}" data-no="${L.no}" data-target="${id}">${label}</a></li>`).join('')}
+      </ul>
+    </div>`;
+  }).join('');
   $('#lessonlist').querySelectorAll('.lessonbtn').forEach(b=>{
-    b.onclick = ()=>{ state.home=false; state.no = +b.dataset.no; renderAll(); closeSide(); };
+    b.onclick = ()=>{
+      const no = +b.dataset.no;
+      expandedLesson = (expandedLesson === no) ? null : no;
+      state.home = false; state.no = no;
+      renderAll(); closeSide();
+    };
   });
-  $('#lessonnav').innerHTML = SECS.map(([id,label])=>
-    `<li><a href="#${id}" data-target="${id}">${label}</a></li>`).join('');
-  $('#lessonnav').querySelectorAll('a').forEach(a=>{
-    a.onclick = ()=>{ const t=document.getElementById(a.dataset.target); if(t) t.scrollIntoView({behavior:'smooth'}); closeSide(); };
+  $('#lessonlist').querySelectorAll('.lsub a').forEach(a=>{
+    a.onclick = e=>{
+      e.preventDefault(); e.stopPropagation();
+      const no = +a.dataset.no, target = a.dataset.target;
+      expandedLesson = no;
+      if(state.home || state.no !== no){
+        state.home = false; state.no = no; renderAll();
+      } else {
+        renderSide();
+      }
+      closeSide();
+      const t = document.getElementById(target);
+      if(t) requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));
+    };
   });
 }
 
@@ -1036,12 +1204,12 @@ function mcBlock(items, ansVals, derived, ghost, keyPrefix){
     const opts = (it.opts||[]).map(o=>`
         <div class="optline" data-optc="${esc(o.k)}">
           <span class="k">${esc(o.k)}</span><span class="tx rd" data-rd="zh">${esc(o.t)}</span></div>`).join('');
+    const ai = (keyPrefix == null) ? '' : aiOneSlot(keyPrefix + ':' + i);
     const ans = ghost ? '' : `<div class="ansline"><span class="lab">答案</span>
         <span class="blank mc" data-a="${esc(a)}"></span>
-        ${derived?'<span class="derived">据课文</span>':''}</div>`;
-    const ai = (keyPrefix == null) ? '' : aiOneSlot(keyPrefix + ':' + i);
-    return `<li data-mc="${i}"><div class="q rd" data-rd="zh">${esc(it.q)}</div>
-      <div class="opts">${opts}</div>${ans}${ai}</li>`;
+        ${derived?'<span class="derived">据课文</span>':''}${ai}</div>`;
+    return `<li data-mc="${i}"><div class="q rd" data-rd="zh">${esc(it.q)}${ghost?ai:''}</div>
+      <div class="opts">${opts}</div>${ans}</li>`;
   }).join('')}</ol>`;
 }
 function syncMC(){
@@ -1482,12 +1650,26 @@ function aiRowHTML(r, ex){
     <div class="aibody"><div class="aia">${ansHtml}</div>${evHtml}${lpHtml}${whyHtml}</div></div>`;
 }
 function aiOneSlot(key){
-  return `<div class="aislot"><button type="button" class="aibtn ai-one" data-ai="${esc(key)}">${AI_ICON}<span class="txt">AI 解析</span></button><div class="aipanel" hidden></div></div>`;
+  return `<span class="aislot"><button type="button" class="aibtn ai-one" data-ai="${esc(key)}">${AI_ICON}<span class="txt">AI 解析</span></button></span>`;
+}
+// 解析面板挂在所在题目/答案/组的块级容器内，宽度自适应 100%
+function aiPanelFor(btn){
+  const key = String(btn.dataset.ai || '');
+  const match = btn.closest('.match');
+  const host = match || btn.closest('.items>li, .mitem, .grp, .ansline, .exsec');
+  if(!host) return null;
+  let panel = Array.from(host.children).find(c=>c.classList.contains('aipanel') && c.dataset.key === key);
+  if(!panel){
+    panel = document.createElement('div');
+    panel.className = 'aipanel';
+    panel.dataset.key = key;
+    panel.hidden = true;
+    host.appendChild(panel);
+  }
+  return panel;
 }
 function aiToggle(btn){
-  const slot = btn.closest('.aislot');
-  if(!slot) return;
-  const panel = slot.querySelector('.aipanel');
+  const panel = aiPanelFor(btn);
   if(!panel) return;
   if(!panel.dataset.ready){
     const raw = String(btn.dataset.ai || '');
@@ -1692,10 +1874,10 @@ function renderEx(L){
     let body = '';
     if(ex.type==='pattern'){
       body = `<div class="groups">${(ex.groups||[]).map((g,gi)=>`
-        <div class="grp"><div class="gno">${esc(g.no)}</div>
+        <div class="grp"><div class="gno">${esc(g.no)}<button type="button" class="grp-read" data-gread="${exIdx}:${gi}" title="连读本组句子">▶ 连读</button>${aiOneSlot(`${exIdx}:${gi}`)}</div>
           <ol>${g.sentences.map(s=>`<li class="rd" data-rd="zh">${esc(s)}</li>`).join('')}</ol>
           ${g.src?`<div class="src rd" data-rd="zh">${esc(g.src)}</div>`:''}
-          ${aiOneSlot(`${exIdx}:${gi}`)}</div>`).join('')}</div>`;
+          </div>`).join('')}</div>`;
     } else if(ex.type==='table'){
       body = tableBlock(ex, a) + aiOneSlot(`${exIdx}:0`);
     } else if(ex.type==='match'){
@@ -1726,13 +1908,13 @@ function renderEx(L){
                              : blanked(tx, ghost?null:(vals[i]||[]));
         const ask = it.ask ? `<div class="ask rd" data-rd="zh">问：${esc(it.ask)}</div>` : '';
         return `
-        <li><div class="q rd" data-rd="zh" data-rd-text="${esc(tx)}">${inner}</div>${ask}${aiOneSlot(`${exIdx}:${i}`)}</li>`;}).join('')}</ol>`;
+        <li><div class="q rd" data-rd="zh" data-rd-text="${esc(tx)}">${inner}${aiOneSlot(`${exIdx}:${i}`)}</div>${ask}</li>`;}).join('')}</ol>`;
     } else if(ex.type==='mc'){
       body = mcBlock(ex.items||[], a.vals||[], a.derived, ghost, String(exIdx));
     } else if(ex.type==='order'){
       const oneRow = aiBuild(L, ex).length === 1;
       body = `<ol class="items">${(ex.items||[]).map((it,i)=>
-        `<li><div class="q rd" data-rd="zh">${esc(it.q)}</div>${oneRow?'':aiOneSlot(`${exIdx}:${i}`)}</li>`).join('')}</ol>` +
+        `<li><div class="q rd" data-rd="zh">${esc(it.q)}${oneRow?'':aiOneSlot(`${exIdx}:${i}`)}</div></li>`).join('')}</ol>` +
         (oneRow ? aiOneSlot(`${exIdx}:0`) : '');
     } else {
       // multi / tf / misc
@@ -1741,15 +1923,15 @@ function renderEx(L){
         const v = vals[i] || '';
         // misc 多为整段短文/提示，空位统一用不可点虚线位
         if(ex.type==='misc')
-          return `<li><div class="q">${blanked(it.text || it.q, null)}</div>${aiOneSlot(`${exIdx}:${i}`)}</li>`;
+          return `<li><div class="q">${blanked(it.text || it.q, null)}${aiOneSlot(`${exIdx}:${i}`)}</div></li>`;
         if(hasPick(it))
-          return `<li><div class="q"><span class="rd" data-rd="zh">${qInline(it, null)}</span></div>${aiOneSlot(`${exIdx}:${i}`)}</li>`;
-        if(ghost) return `<li><div class="q"><span class="rd" data-rd="zh">${esc(it.q)}</span>${gb}</div>${aiOneSlot(`${exIdx}:${i}`)}</li>`;
+          return `<li><div class="q"><span class="rd" data-rd="zh">${qInline(it, null)}</span>${aiOneSlot(`${exIdx}:${i}`)}</div></li>`;
+        if(ghost) return `<li><div class="q"><span class="rd" data-rd="zh">${esc(it.q)}</span>${gb}${aiOneSlot(`${exIdx}:${i}`)}</div></li>`;
         const cls = ex.type==='tf' ? 'blank tf' : 'blank multi';
         // 多选题：空白 = 未勾选，揭示时显示 ×
         const aa = (ex.type==='multi' && !v) ? '×' : v;
         return `<li><div class="q"><span class="rd" data-rd="zh">${esc(it.q)}</span>
-          <span class="${cls}" data-a="${esc(aa)}"></span></div>${aiOneSlot(`${exIdx}:${i}`)}</li>`;
+          <span class="${cls}" data-a="${esc(aa)}"></span>${aiOneSlot(`${exIdx}:${i}`)}</div></li>`;
       }).join('')}</ol>`;
     }
     if(ghost) body = rawQ(a) + body + rawAns(a);
@@ -1847,7 +2029,7 @@ function homeHTML(){
         对全站正文、题目、答案、侧栏同时生效。</p></div>
     </div>
   </section>
-  <div class="footer">发展汉语（第二版）中级听力 II · 网络课件 · <span class="ver">v2.0.0</span> · Powered by CreativeLearner   <a href="https://github.com/carfox163/Intermediate-Listening-Course" target="_blank" >github项目</a></div>`;
+  <div class="footer">发展汉语（第二版）中级听力 II · 网络课件 · <span class="ver">v2.0.1</span> · Powered by CreativeLearner   <a href="https://github.com/carfox163/Intermediate-Listening-Course" target="_blank" >github项目</a></div>`;
 }
 function bindHome(){
   $('#wrap').querySelectorAll('.ucard').forEach(c=>{
@@ -1856,7 +2038,7 @@ function bindHome(){
 }
 
 function renderAll(){
-  stopWarm();
+  stopWarm(); stopGroup();
   stopSeq(false);
   $('#player').classList.remove('show');
   document.body.classList.remove('has-player');
@@ -1885,7 +2067,7 @@ function renderAll(){
       <p class="sub">课文 ${L.text.length} 段 · 生词 ${L.vocab.length} 个 · 练习 ${L.exercises.length} 组</p>
     </section>
     ${renderWarm(L)}${renderVocab(L)}${renderText(L)}${renderComp(L)}${renderEx(L)}
-    <div class="note" style="margin-top:28px">内容据《发展汉语（第二版）中级听力 II》整理；朗读由浏览器在线语音合成，需联网（推荐 Edge）。</div>`;
+    <div class="note" style="margin-top:28px">内容据《发展汉语（第二版）中级听力 II》整理；朗读由Edge浏览器在线语音合成，需联网用 Edge浏览器打开。</div>`;
   $('#wrap').innerHTML = html;
   renderSide();
   bindLesson();
@@ -1955,7 +2137,9 @@ function updateNav(){
   io = new IntersectionObserver(es=>{
     es.forEach(e=>{
       if(e.isIntersecting){
-        document.querySelectorAll('#lessonnav a').forEach(a=>a.classList.toggle('on', a.dataset.target===e.target.id));
+        document.querySelectorAll('#lessonlist .lgroup.active .lsub a').forEach(
+          a=>a.classList.toggle('on', a.dataset.target===e.target.id)
+        );
       }
     });
   }, {rootMargin:'-70px 0px -70% 0px', threshold:0});
@@ -1968,14 +2152,17 @@ document.addEventListener('click', e=>{
   if(wr){ e.preventDefault(); readWarm(); return; }
   const li = e.target.closest('.listen-in');
   if(li){ e.preventDefault(); e.stopPropagation(); playTitle(li); return; }
+  const gr = e.target.closest('.grp-read');
+  if(gr){ e.preventDefault(); e.stopPropagation(); readGroup(gr); return; }
   const ab = e.target.closest('.aibtn');
   if(ab){ e.preventDefault(); e.stopPropagation(); aiToggle(ab); return; }
   const ax = e.target.closest('.aix');
   if(ax){
     e.preventDefault(); e.stopPropagation();
-    const p = ax.closest('.aipanel'), slot = ax.closest('.aislot');
+    const p = ax.closest('.aipanel');
     if(p) p.setAttribute('hidden','');
-    const b = slot && slot.querySelector('.aibtn');
+    const key = p && p.dataset.key;
+    const b = key ? document.querySelector('.aibtn[data-ai="' + key + '"]') : null;
     if(b){ b.classList.remove('open'); const t=b.querySelector('.txt'); if(t) t.textContent='AI 解析'; }
     return;
   }
@@ -2025,7 +2212,7 @@ $('#fsdown').onclick = ()=>{ state.fs = Math.max(0.85, +(state.fs-0.05).toFixed(
 function closeSide(){
   $('#side').classList.remove('open');
   $('#scrim').classList.remove('show');
-  $('#menubtn').classList.remove('on');
+  if(isMobile()) $('#menubtn').classList.remove('on');
 }
 function isMobile(){ return window.matchMedia('(max-width:980px)').matches; }
 $('#menubtn').onclick = ()=>{
@@ -2043,7 +2230,7 @@ $('#menubtn').onclick = ()=>{
 };
 $('#scrim').onclick = closeSide;
 $('#side').addEventListener('click', e=>{
-  if(isMobile() && e.target.closest('.lessonbtn, #lessonnav a')) closeSide();
+  if(isMobile() && e.target.closest('.lessonbtn, .lsub a')) closeSide();
 });
 // 目录默认展开；开关按钮悬浮常显
 (function initNav(){
